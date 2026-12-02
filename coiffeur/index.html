@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Le Salon de Coiffure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --rose:#FF6FA8; --rose2:#FFB3D1; --menthe:#7FE0C8; --nuit:#3A2350; --encre:#3A2350; --blanc:#FFFDF8; --jaune:#FFD23F;
+  --police:"Fredoka","Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--police);color:var(--encre);background:#FCE4EE;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+[hidden]{display:none !important}
+@media (max-width:520px){ .txt{display:none} #haut{flex-wrap:nowrap} #bulle{top:58px;font-size:1.05rem} }
+.btn{background:var(--blanc);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 3px 0 rgba(58,35,80,.18);text-decoration:none;color:var(--encre);display:inline-flex;align-items:center;gap:6px;font-size:1rem;white-space:nowrap}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.fini{background:linear-gradient(135deg,#FFD23F,#FF9F1C)}
+.btn:disabled{opacity:.4}
+
+/* l'écran des clients */
+#ecranClients{position:fixed;inset:0;overflow:auto;background:radial-gradient(circle at 20% 10%,#FFE3F0,#FCD3E4 40%,#E6D5FF);padding:14px 16px 30px}
+#ecranClients header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+#ecranClients h1{flex:1;margin:4px 0;font-size:clamp(1.6rem,5vw,2.6rem);color:#fff;text-shadow:0 3px 0 var(--rose),0 6px 14px rgba(255,111,168,.45);min-width:240px}
+.sous{max-width:1100px;margin:6px auto 14px;font-size:1.1rem;color:#6A4C80}
+#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.client{background:var(--blanc);border-radius:24px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 5px 0 rgba(58,35,80,.12);border:4px solid transparent}
+.client:hover{border-color:var(--rose2)}
+.client canvas{width:100%;aspect-ratio:1;border-radius:18px;background:#FFF1F7}
+.client b{font-size:1.2rem}
+.client small{color:#8A6FA0;font-size:.85rem}
+
+/* le salon */
+#ecranSalon{position:fixed;inset:0}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;display:block}
+#haut{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#haut > *{pointer-events:auto}
+#haut .espace{flex:1}
+#bulle{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#fff;border-radius:22px;padding:10px 18px;font-size:1.25rem;font-weight:600;box-shadow:0 6px 18px rgba(58,35,80,.18);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+#bulle.on{opacity:1}
+#bas{position:absolute;left:0;right:0;bottom:0;background:rgba(255,253,248,.94);box-shadow:0 -4px 16px rgba(58,35,80,.12);border-radius:22px 22px 0 0;padding:6px 6px 8px}
+#options{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 4px 6px;min-height:50px;scrollbar-width:thin}
+#options:empty{display:none}
+#options .titre{font-weight:700;color:#8A6FA0;white-space:nowrap;margin-right:4px}
+#options button{flex:none}
+.pastille{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(58,35,80,.15)}
+.pastille.on{box-shadow:0 0 0 4px var(--encre)}
+.choixO{background:#F3E8F8;border-radius:14px;padding:7px 11px;font-weight:700;border:3px solid transparent;font-size:.98rem;white-space:nowrap}
+.choixO.on{border-color:var(--rose);background:#FFE3F0}
+.sticker{font-size:1.7rem;background:#F3E8F8;border-radius:14px;width:48px;height:46px;border:3px solid transparent;padding:0}
+.sticker.on{border-color:var(--rose)}
+#outils{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.outil{flex:none;width:76px;height:80px;border-radius:18px;background:#F6EEF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:3px solid transparent;font-size:.74rem;font-weight:700;color:#6A4C80;line-height:1.05;text-align:center;padding:2px}
+.outil svg{width:46px;height:46px}
+.outil.on{background:#FFE3F0;border-color:var(--rose);color:var(--encre)}
+@media (max-height:600px){ .outil{width:64px;height:66px;font-size:.66rem} .outil svg{width:36px;height:36px} #options{min-height:44px} .pastille{width:32px;height:32px} }
+
+/* l'album */
+#ecranAlbum{position:fixed;inset:0;overflow:auto;background:#FCE4EE;padding:14px 16px 30px}
+#ecranAlbum header{display:flex;gap:10px;align-items:center;max-width:1100px;margin:0 auto}
+#ecranAlbum h1{flex:1;color:var(--rose);margin:0}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;max-width:1100px;margin:14px auto}
+.photo{background:#fff;border-radius:16px;padding:8px 8px 10px;box-shadow:0 4px 0 rgba(58,35,80,.12);display:flex;flex-direction:column;gap:6px}
+.photo img{width:100%;border-radius:10px;display:block}
+.photo div{display:flex;gap:6px;align-items:center;justify-content:space-between;font-weight:600}
+.photo a,.photo button{background:#F3E8F8;border-radius:10px;padding:5px 9px;font-size:.9rem;text-decoration:none;color:var(--encre)}
+.vide{text-align:center;color:#8A6FA0;font-size:1.2rem;margin-top:40px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+#flash.on{opacity:.85;transition:none}
+</style>
+</head>
+<body>
+<div id="ecranClients">
+  <header><a class="btn" href="../">🏠 Tous les jeux</a><h1>💇 Le Salon de Coiffure</h1><button class="btn" id="versAlbum">📸 Mon album</button></header>
+  <p class="sous">Qui vient se faire coiffer aujourd'hui ? Choisis un client !</p>
+  <div id="grille"></div>
+</div>
+
+<div id="ecranSalon" hidden>
+  <canvas id="c"></canvas>
+  <div id="haut">
+    <button class="btn" id="versClients">⬅️<span class="txt"> Clients</span></button>
+    <button class="btn" id="annuler" title="Annuler">↩️<span class="txt"> Annuler</span></button>
+    <button class="btn" id="recommencer" title="Recommencer">🔄</button>
+    <span class="espace"></span>
+    <button class="btn" id="son" aria-label="Le son">🔊</button>
+    <button class="btn fini" id="fini">✨ Terminé<span class="txt"> !</span></button>
+  </div>
+  <div id="bulle"></div>
+  <div id="bas">
+    <div id="options"></div>
+    <div id="outils"></div>
+  </div>
+</div>
+
+<div id="ecranAlbum" hidden>
+  <header><button class="btn" id="albumRetour">⬅️ Retour</button><h1>📸 Mon album</h1></header>
+  <div id="photos"></div>
+</div>
+<div id="flash"></div>
+<script src="jeu.js?v=1"></script>
+</body>
+</html>
