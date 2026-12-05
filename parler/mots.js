@@ -50,3 +50,74 @@ window.PHRASES_PARLER = {
   etoile: "Tu as gagné une étoile !", fin: "Bravo ! Tu as gagné un autocollant !", bonjour: "Bonjour ! On va jouer à répéter les mots. Écoute bien !",
   parfait: "Parfait !", ecoute: "Je t'écoute !"
 };
+
+/* ---------- Les sons à travailler (comme chez la logopédiste) ----------
+   Chaque paquet : un échauffement (le bruit + des syllabes), une aide « comment faire avec la bouche », puis des mots
+   avec le son au début, au milieu et à la fin. */
+window.SONS = {
+  s: { e:"🐍", nom:"Le S", desc:"le serpent", bruit:"serpent",
+       intro:"Fais comme le serpent !", bouche:["😬","🐍","💨"],
+       aide:"Pour faire le S, on serre les dents, la langue reste cachée derrière les dents, et on souffle comme un serpent qui siffle.",
+       syllabes:[["sa","sa"],["so","so"],["si","si"],["sou","sou"]],
+       mots:[
+    { e:"☀️", c:"le soleil", m:"soleil", s:[["so","so"],["leil","lèille"]] }, { e:"👜", c:"un sac", m:"sac" }, { e:"🐭", c:"une souris", m:"souris", s:[["sou","sou"],["ris","ri"]] },
+    { e:"🥗", c:"une salade", m:"salade", s:[["sa","sa"],["lade","lade"]] }, { e:"🌲", c:"un sapin", m:"sapin", s:[["sa","sa"],["pin","pin"]] },
+    { e:"🌭", c:"une saucisse", m:"saucisse", s:[["sau","so"],["cisse","sisse"]] }, { e:"🍋", c:"un citron", m:"citron", s:[["ci","si"],["tron","tron"]] },
+    { e:"🍒", c:"une cerise", m:"cerise", s:[["ce","seu"],["rise","rise"]] }, { e:"🧂", c:"du sel", m:"sel" }, { e:"🐒", c:"un singe", m:"singe" },
+    { e:"🍭", c:"une sucette", m:"sucette", s:[["su","su"],["cette","sète"]] }, { e:"🐻", c:"un ours", m:"ours" }, { e:"🚌", c:"un bus", m:"bus" },
+    { e:"☕", c:"une tasse", m:"tasse" }, { e:"🍦", c:"une glace", m:"glace" }, { e:"🐌", c:"un escargot", m:"escargot", s:[["es","ès"],["car","kar"],["got","go"]] },
+    { e:"🧜‍♀️", c:"une sirène", m:"sirène", s:[["si","si"],["rène","rène"]] }, { e:"🦢", c:"un cygne", m:"cygne" }, { e:"🪣", c:"un seau", m:"seau" } ] },
+  r: { e:"🦁", nom:"Le R", desc:"le lion", bruit:"moteur",
+       intro:"Fais comme un petit moteur !", bouche:["🦁","🚗","💧"],
+       aide:"Le R se fait tout au fond de la gorge, comme quand on fait des gargarismes avec de l'eau. La pointe de la langue reste en bas, derrière les dents. Ça ronronne comme un petit moteur !",
+       syllabes:[["ra","ra"],["ro","ro"],["ri","ri"],["rou","rou"]],
+       mots:[
+    { e:"🐀", c:"un rat", m:"rat" }, { e:"🤖", c:"un robot", m:"robot", s:[["ro","ro"],["bot","bo"]] }, { e:"🌹", c:"une rose", m:"rose" },
+    { e:"🦊", c:"un renard", m:"renard", s:[["re","reu"],["nard","nar"]] }, { e:"🍚", c:"du riz", m:"riz" }, { e:"🍇", c:"du raisin", m:"raisin", s:[["rai","rè"],["sin","zin"]] },
+    { e:"🦈", c:"un requin", m:"requin", s:[["re","reu"],["quin","kin"]] }, { e:"🦏", c:"un rhinocéros", m:"rhinocéros", s:[["rhi","ri"],["no","no"],["cé","sé"],["ros","rosse"]] },
+    { e:"🥕", c:"une carotte", m:"carotte", s:[["ca","ka"],["rotte","rote"]] }, { e:"🦒", c:"une girafe", m:"girafe", s:[["gi","ji"],["rafe","rafe"]] },
+    { e:"🍐", c:"une poire", m:"poire" }, { e:"🌸", c:"une fleur", m:"fleur" }, { e:"🍓", c:"une fraise", m:"fraise" }, { e:"🚂", c:"un train", m:"train" },
+    { e:"🍊", c:"une orange", m:"orange", s:[["o","o"],["range","ranje"]] }, { e:"🐯", c:"un tigre", m:"tigre" }, { e:"🛞", c:"une roue", m:"roue" }, { e:"🤴", c:"un roi", m:"roi" } ] },
+  bp: { e:"🎈", nom:"B ou P", desc:"ballon, pomme", bruit:null,
+       intro:"Pose ta main sur ton cou, et écoute bien !", bouche:["💋","✋","🕯️"],
+       aide:"Pour le B et le P, on ferme bien les lèvres, puis on les ouvre d'un coup. Pour le B, la gorge vibre : pose ta main sur ton cou, ça tremble ! Pour le P, ça ne vibre pas : c'est juste un petit souffle, comme pour éteindre une bougie.",
+       syllabes:[["ba","ba"],["pa","pa"],["bo","bo"],["po","po"]],
+       mots:[
+    { e:"🎈", c:"un ballon", m:"ballon", s:[["bal","bal"],["lon","lon"]] }, { e:"🍌", c:"une banane", m:"banane", s:[["ba","ba"],["nane","nane"]] },
+    { e:"👶", c:"un bébé", m:"bébé", s:[["bé","bé"],["bé","bé"]] }, { e:"⛵", c:"un bateau", m:"bateau", s:[["ba","ba"],["teau","tô"]] },
+    { e:"🕯️", c:"une bougie", m:"bougie", s:[["bou","bou"],["gie","ji"]] }, { e:"🍼", c:"un biberon", m:"biberon", s:[["bi","bi"],["be","be"],["ron","ron"]] },
+    { e:"🍬", c:"un bonbon", m:"bonbon", s:[["bon","bon"],["bon","bon"]] }, { e:"🐳", c:"une baleine", m:"baleine", s:[["ba","ba"],["leine","lène"]] },
+    { e:"🍎", c:"une pomme", m:"pomme" }, { e:"🐔", c:"une poule", m:"poule" }, { e:"🍞", c:"du pain", m:"pain" }, { e:"🐟", c:"un poisson", m:"poisson", s:[["poi","poi"],["sson","son"]] },
+    { e:"🦋", c:"un papillon", m:"papillon", s:[["pa","pa"],["pi","pi"],["llon","yon"]] }, { e:"🦶", c:"un pied", m:"pied" },
+    { e:"☂️", c:"un parapluie", m:"parapluie", s:[["pa","pa"],["ra","ra"],["pluie","plui"]] }, { e:"🐧", c:"un pingouin", m:"pingouin", s:[["pin","pin"],["gouin","gouin"]] }, { e:"🍕", c:"une pizza", m:"pizza" } ] },
+  dt: { e:"🦖", nom:"D ou T", desc:"dé, tomate", bruit:null,
+       intro:"Le bout de la langue tape derrière les dents !", bouche:["👅","🦷","✋"],
+       aide:"Pour le D et le T, le bout de la langue tape juste derrière les dents du haut. Pour le D, ça vibre dans la gorge : pose ta main sur ton cou ! Pour le T, ça ne vibre pas, c'est juste un petit bruit sec.",
+       syllabes:[["da","da"],["ta","ta"],["do","dau"],["to","to"]],
+       mots:[
+    { e:"🎲", c:"un dé", m:"dé" }, { e:"🐬", c:"un dauphin", m:"dauphin", s:[["dau","do"],["phin","fin"]] }, { e:"🦕", c:"un dinosaure", m:"dinosaure", s:[["di","di"],["no","no"],["saure","sore"]] },
+    { e:"🦷", c:"une dent", m:"dent" }, { e:"☝️", c:"un doigt", m:"doigt" }, { e:"🐉", c:"un dragon", m:"dragon", s:[["dra","dra"],["gon","gon"]] }, { e:"🚿", c:"une douche", m:"douche" },
+    { e:"🐢", c:"une tortue", m:"tortue", s:[["tor","tor"],["tue","tu"]] }, { e:"🍅", c:"une tomate", m:"tomate", s:[["to","to"],["mate","mate"]] },
+    { e:"⛺", c:"une tente", m:"tente" }, { e:"📞", c:"un téléphone", m:"téléphone", s:[["té","té"],["lé","lé"],["phone","fone"]] },
+    { e:"🥁", c:"un tambour", m:"tambour", s:[["tam","tan"],["bour","bour"]] }, { e:"🚕", c:"un taxi", m:"taxi", s:[["ta","ta"],["xi","ksi"]] }, { e:"🐯", c:"un tigre", m:"tigre" } ] }
+};
+
+/* ---------- Le jeu des paires : deux mots qui ne changent que d'un son ---------- */
+window.PAIRES = [
+  { son:"r", a:{ e:"🍚", m:"riz", c:"le riz" }, b:{ e:"🛏️", m:"lit", c:"le lit" } },
+  { son:"r", a:{ e:"🛞", m:"roue", c:"la roue" }, b:{ e:"🐺", m:"loup", c:"le loup" } },
+  { son:"s", a:{ e:"🪙", m:"sou", c:"le sou" }, b:{ e:"🥬", m:"chou", c:"le chou" } },
+  { son:"s", a:{ e:"🍰", m:"dessert", c:"le dessert" }, b:{ e:"🏜️", m:"désert", c:"le désert" } },
+  { son:"bp", a:{ e:"🛁", m:"bain", c:"le bain" }, b:{ e:"🍞", m:"pain", c:"le pain" } },
+  { son:"bp", a:{ e:"🎱", m:"boule", c:"la boule" }, b:{ e:"🐔", m:"poule", c:"la poule" } },
+  { son:"dt", a:{ e:"🎲", m:"dé", c:"le dé" }, b:{ e:"🍵", m:"thé", c:"le thé" } },
+  { son:"dt", a:{ e:"☝️", m:"doigt", c:"le doigt" }, b:{ e:"🏠", m:"toit", c:"le toit" } },
+  { son:"bd", a:{ e:"👄", m:"bouche", c:"la bouche" }, b:{ e:"🚿", m:"douche", c:"la douche" } },
+  { son:"bd", a:{ e:"💍", m:"bague", c:"la bague" }, b:{ e:"🗡️", m:"dague", c:"la dague" } }
+];
+
+Object.assign(window.PHRASES_PARLER, {
+  echauffement: "On s'échauffe la bouche !", fais: "Fais comme moi :", lesMots: "Maintenant, les mots !",
+  pEcoute: "Écoute bien, et touche la bonne image !", pDis: "À toi ! Dis le mot avec l'étoile !", pParent: "Papa ou maman : touchez l'image que vous avez entendue.",
+  pAutre: "Oh ! J'ai entendu l'autre mot ! On réessaie ?", pBravo: "Bravo ! C'est le bon mot !", champion: "Cinquante mots aujourd'hui ! Tu es un champion !"
+});

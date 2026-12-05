@@ -9,7 +9,7 @@ SONS = os.path.join(RACINE, "parler", "sons")
 VOIX = "siwis"  # la voix la plus claire (jessica mangeait le début des phrases : « Regarde » → « dard »)
 
 def charger():
-    code = "global.window={};require(%s);process.stdout.write(JSON.stringify({m:window.MOTS,p:window.PHRASES_PARLER}))" % json.dumps(os.path.join(RACINE, "parler", "mots.js"))
+    code = "global.window={};require(%s);process.stdout.write(JSON.stringify({m:window.MOTS,p:window.PHRASES_PARLER,s:window.SONS,pa:window.PAIRES}))" % json.dumps(os.path.join(RACINE, "parler", "mots.js"))
     return json.loads(subprocess.run(["node", "-e", code], check=True, capture_output=True, text=True).stdout)
 
 def main():
@@ -23,6 +23,21 @@ def main():
             a_faire["m-" + slug(w["m"])] = (w["m"] + ".", .75)
             for (ecrit, dit) in w.get("s") or []:
                 a_faire["s-" + slug(dit)] = (dit + ".", .7)
+    for k, S in d["s"].items():
+        a_faire["a-" + k] = (S["aide"], .85)
+        a_faire["i-" + k] = (S["intro"], .85)
+        for (ecrit, dit) in S["syllabes"]:
+            a_faire["s-" + slug(dit)] = (dit + ".", .7)
+        for w in S["mots"]:
+            a_faire["c-" + slug(w["m"])] = ("Regarde ! C'est " + w["c"] + " !", .85)
+            a_faire["m-" + slug(w["m"])] = (w["m"] + ".", .75)
+            for (ecrit, dit) in w.get("s") or []:
+                a_faire["s-" + slug(dit)] = (dit + ".", .7)
+    for P in d["pa"]:
+        for w in (P["a"], P["b"]):
+            a_faire["m-" + slug(w["m"])] = (w["m"] + ".", .75)
+            a_faire["o-" + slug(w["m"])] = ("Où est " + w["c"] + " ?", .82)
+            a_faire["x-" + slug(w["m"])] = ("Ça, c'est " + w["c"] + " !", .85)
     n = 0
     for nom, (texte, v) in sorted(a_faire.items()):
         sortie = os.path.join(SONS, nom + ".mp3")

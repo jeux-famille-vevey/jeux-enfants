@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Les lettres jumelles b d p</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --sun:#FFD23F; --tang:#FF9F1C; --night:#1D2357; --ink:#FFF8E7; --b:#3D7BD9; --d:#E5484D; --p:#2E9E5B;
+  --font:"Fredoka","Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:var(--font);color:var(--night);user-select:none;-webkit-user-select:none}
+html{background:#7FD3FF}
+body{background:linear-gradient(#FFE38A,#FFB3D1 50%,#B9B3F5);min-height:100%}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+[hidden]{display:none !important}
+.vue{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 16px 20px;gap:14px;overflow-y:auto}
+h1{margin:0;font-size:clamp(2.2rem,8vw,4rem);color:#fff;text-shadow:0 5px 0 #FF4FB0,0 10px 24px rgba(0,0,0,.15);text-align:center;line-height:1.05}
+h1 .b{color:var(--b)} h1 .d{color:var(--d)} h1 .p{color:var(--p)}
+.sous{margin:0;font-weight:600;font-size:1.15rem;text-align:center}
+.coin{position:fixed;top:12px;left:12px;padding:9px 15px;border-radius:999px;background:rgba(29,35,87,.8);color:var(--ink);font-weight:700;text-decoration:none;font-size:1rem;z-index:5}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(140px,230px));gap:14px}
+.menu button{background:#fff;border-radius:28px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:1.25rem;box-shadow:0 7px 0 rgba(29,35,87,.18)}
+.menu button .e{font-size:clamp(2.6rem,9vw,3.8rem);line-height:1}
+.menu button small{font-weight:500;font-size:.9rem;color:#5A5F8F}
+.menu button .fait{color:#2E9E5B;font-size:.95rem}
+.gros{padding:14px 34px;border-radius:999px;font-size:1.5rem;font-weight:700;background:linear-gradient(100deg,var(--sun),var(--tang));box-shadow:0 7px 0 #c9771a}
+.gros:active{transform:translateY(4px);box-shadow:0 3px 0 #c9771a}
+.carte{background:#fff;border-radius:32px;padding:14px;box-shadow:0 10px 0 rgba(29,35,87,.15)}
+.lettreSvg{width:min(60vw,34vh,260px);height:auto;display:block;touch-action:none}
+.choixL{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.choixL button{background:#fff;border-radius:22px;width:84px;height:84px;font-size:3.4rem;font-weight:700;line-height:1;box-shadow:0 6px 0 rgba(29,35,87,.18);border:5px solid transparent}
+.choixL button.on{border-color:var(--sun)}
+.histoire{font-size:clamp(1.15rem,3.8vw,1.45rem);font-weight:600;text-align:center;max-width:560px;line-height:1.4;margin:0}
+.histoire .big{font-size:2.4rem;vertical-align:middle}
+.ligne{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.rond{width:64px;height:64px;border-radius:50%;background:rgba(29,35,87,.8);color:#fff;font-size:1.8rem;display:inline-flex;align-items:center;justify-content:center}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:min(3vw,14px);width:min(92vw,62vh,520px)}
+.grille button{aspect-ratio:1;background:#fff;border-radius:22px;font-size:min(14vw,9vh,4.4rem);font-weight:700;line-height:1;box-shadow:0 6px 0 rgba(29,35,87,.16);border:5px solid transparent;color:var(--night);font-family:"Andika","Fredoka",sans-serif}
+.grille button.bon{background:#DFFFE8;border-color:#3FCF6A;transform:scale(.92)}
+.grille button.faux{border-color:#FF6F6F;animation:non .4s}
+@keyframes non{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cible{font-size:clamp(1.3rem,4.5vw,1.8rem);font-weight:700;text-align:center}
+.cible b{font-size:2.6em;vertical-align:middle;display:inline-block;background:#fff;border-radius:18px;padding:0 18px;box-shadow:0 5px 0 rgba(29,35,87,.15);margin-left:6px}
+.image{font-size:min(36vw,26vh,200px);line-height:1;background:#fff;border-radius:40px;width:min(60vw,36vh,300px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(29,35,87,.15);cursor:pointer}
+.image.hop,.hop{animation:hop .6s ease}
+@keyframes hop{30%{transform:scale(1.18) rotate(5deg)}60%{transform:scale(.96)}}
+.etoiles{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:1.8rem;letter-spacing:3px;white-space:nowrap}
+#fete{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#fete span{position:absolute;top:-10%;font-size:2.2rem;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(120vh) rotate(540deg)}}
+.mains{display:flex;gap:10px;justify-content:center}
+.mains svg{width:min(34vw,170px);height:auto}
+</style>
+</head>
+<body>
+<!-- menu -->
+<div class="vue" id="vMenu">
+  <h1>Les lettres jumelles<br><span class="b">b</span> <span class="d">d</span> <span class="p">p</span></h1>
+  <p class="sous">Elles se ressemblent… mais elles ne sont pas pareilles !</p>
+  <div class="menu">
+    <button id="mApprendre"><span class="e">📖</span>Apprendre<small>leur petite histoire</small><span class="fait" id="fApprendre"></span></button>
+    <button id="mTracer"><span class="e">✍️</span>Tracer<small>avec le doigt</small><span class="fait" id="fTracer"></span></button>
+    <button id="mChasse"><span class="e">🔍</span>La chasse<small>trouve les lettres</small><span class="fait" id="fChasse"></span></button>
+    <button id="mDebut"><span class="e">🎈</span>Le premier son<small>ballon : b, d ou p ?</small><span class="fait" id="fDebut"></span></button>
+  </div>
+  <a class="coin" href="../">🏠 Les jeux</a>
+</div>
+
+<!-- apprendre -->
+<div class="vue" id="vApprendre" hidden>
+  <div class="choixL" id="aChoix"></div>
+  <div class="carte" id="aLettre"></div>
+  <p class="histoire" id="aTexte"></p>
+  <div class="ligne"><button class="rond" id="aRejouer" aria-label="Revoir">🔁</button><button class="gros" id="aSuite">Suivant ▶</button></div>
+  <button class="coin" id="aRetour">🏠</button>
+</div>
+
+<!-- tracer -->
+<div class="vue" id="vTracer" hidden>
+  <div class="etoiles" id="tEtoiles"></div>
+  <p class="cible" id="tCible"></p>
+  <div class="carte"><svg class="lettreSvg" id="tSvg" viewBox="0 0 104 150"></svg></div>
+  <p class="histoire" id="tTexte">Pars du point vert ●, et suis le chemin !</p>
+  <div class="ligne"><button class="rond" id="tEffacer" aria-label="Recommencer">↺</button></div>
+  <button class="coin" id="tRetour">🏠</button>
+</div>
+
+<!-- la chasse -->
+<div class="vue" id="vChasse" hidden>
+  <div class="etoiles" id="cEtoiles"></div>
+  <p class="cible" id="cCible"></p>
+  <div class="grille" id="cGrille"></div>
+  <button class="coin" id="cRetour">🏠</button>
+</div>
+
+<!-- le premier son -->
+<div class="vue" id="vDebut" hidden>
+  <div class="etoiles" id="dEtoiles"></div>
+  <div class="image" id="dImage">🎈</div>
+  <p class="cible">Ça commence par…</p>
+  <div class="choixL" id="dChoix"></div>
+  <button class="coin" id="dRetour">🏠</button>
+</div>
+
+<!-- bravo -->
+<div class="vue" id="vBravo" hidden>
+  <h1>Bravo ! 🎉</h1>
+  <div style="font-size:8rem;line-height:1" class="hop" id="bAuto">🦄</div>
+  <p class="sous">Tu as gagné un autocollant !</p>
+  <div class="ligne"><button class="gros" id="bEncore">🔁 Encore</button><button class="gros" id="bMenu" style="background:#fff;box-shadow:0 7px 0 rgba(29,35,87,.2)">🏠 Menu</button></div>
+</div>
+<div id="fete"></div>
+<script src="jeu.js?v=1"></script>
+</body>
+</html>
